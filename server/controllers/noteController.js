@@ -1,5 +1,5 @@
 const Note = require("../models/Note");
-const { findOwned } = require("./applicationController");
+const { findOwned } = require("../utils/findOwned");
 
 exports.list = async (req, res, next) => {
   try {

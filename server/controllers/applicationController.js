@@ -1,23 +1,12 @@
 const Application = require("../models/Application");
 const Note = require("../models/Note");
 const { STATUSES } = require("../models/Application");
+const { findOwned } = require("../utils/findOwned");
 
 const PAGE_SIZE = 10;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-const findOwned = async (id, userId) => {
-  const application = await Application.findOne({ _id: id, user: userId });
-  if (!application) {
-    const error = new Error("Application not found");
-    error.status = 404;
-    throw error;
-  }
-  return application;
-};
-
-exports.findOwned = findOwned;
 
 exports.list = async (req, res, next) => {
   try {
@@ -120,9 +109,10 @@ exports.stats = async (req, res, next) => {
     grouped.forEach((row) => {
       byStatus[row._id] = row.count;
     });
-const startOfToday = new Date();
-startOfToday.setHours(0, 0, 0, 0);
-const weekAhead = new Date(startOfToday.getTime() + 7 * DAY_MS);;
+
+    const startOfToday = new Date();
+    startOfToday.setHours(0, 0, 0, 0);
+    const weekAhead = new Date(startOfToday.getTime() + 7 * DAY_MS);
 
     const upcoming = await Application.find({
       user: req.user._id,
