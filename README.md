@@ -152,6 +152,9 @@ A dedicated endpoint to change status only
 Kanban board view
 Email or calendar reminders for deadlines
 Docker setup and CI for tests
+![Dashboard](docs/screenshots/dashboard.png)
+![Applications](docs/screenshots/applications.png)
+![Detail](docs/screenshots/detail.png)
 Author
 Lakshmi Priya Layagrahi
 GitHub: https://github.com/priya-ai370
